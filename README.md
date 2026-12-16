@@ -1,16 +1,20 @@
 # NEXUS COUNCIL 🌌
 
-Prototipo web instalable de una familia de asistentes con personalidades diferenciadas.
+Prototipo web instalable para Android, con seis perfiles, chat local, memoria compartida en el dispositivo, ronda demostrativa del consejo y funciones de dictado/lectura cuando el navegador las admite.
 
-## Incluye
-- ESPACE como asistente principal.
-- ATLAS, ECHO, TITAN, SAGE y NOVA como miembros del consejo.
-- Interfaz adaptable a teléfonos Android.
-- Chat demostrativo e historial local en el dispositivo.
-- Manifiesto PWA y caché básica para uso sin conexión después de la primera carga.
+## Incluye en esta versión
+- ESPACE como asistente principal y modo individual.
+- ATLAS, ECHO, TITAN, SAGE y NOVA.
+- Sexto espacio «EL CORAZÓN», cuyo nombre definitivo queda pendiente de elección del usuario.
+- Conversaciones locales separadas por personaje.
+- Memoria compartida guardada en el dispositivo.
+- Ronda de opiniones demostrativas iniciada manualmente por el usuario.
+- Dictado con SpeechRecognition si el navegador lo soporta.
+- Lectura de respuestas con SpeechSynthesis si está disponible.
+- Diseño adaptable a pantallas Android y caché PWA básica.
 
-## Importante
-Esta primera versión **no está conectada a modelos de IA reales**. Las respuestas son demostrativas; no controla el teléfono, no abre otras aplicaciones, no llama ni envía mensajes. Para incorporar IA real necesitaremos un backend seguro y claves API guardadas como secretos, nunca dentro de la aplicación ni del repositorio público. Las acciones del teléfono requerirán permisos y confirmación.
+## Límites importantes
+No está conectada a modelos de IA reales: las respuestas y la ronda son guiones demostrativos, no agentes autónomos. El dictado y la lectura usan capacidades del navegador y no son voces exclusivas de cada personaje. La memoria permanece en este dispositivo y no se sincroniza. No abre otras aplicaciones, no ve la pantalla, no llama ni envía mensajes. Para IA real se necesita un backend seguro; nunca guardar claves API en el código público. El control del teléfono requerirá una aplicación Android nativa, permisos y confirmación antes de acciones.
 
 ## Probar
-Abre `index.html` en un servidor web o publica el repositorio con GitHub Pages. En Android, usa el menú del navegador y selecciona “Añadir a pantalla de inicio” cuando esté disponible.
+Publica el repositorio con GitHub Pages o sirve los archivos desde un servidor HTTPS. En Android, abre la página en Chrome y usa «Añadir a pantalla de inicio» cuando esté disponible.
