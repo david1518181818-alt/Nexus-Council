@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b20"><meta name="description" content="NEXUS COUNCIL — tu familia de asistentes IA">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>NEXUS COUNCIL</title>
+</head>
+<body>
+<div class="stars"></div>
+<header class="top"><div class="brand"><span class="orbit">✧</span><div><b>NEXUS</b><small>COUNCIL</small></div></div><button id="familyBtn" class="pill">☼ FAMILIA</button></header>
+<main>
+<section class="welcome"><p class="eyebrow">CENTRO DE MANDO · SISTEMA FAMILIAR</p><h1>Tu consejo.<br><span>Tu universo.</span></h1><p class="muted">Una familia de ideas, creatividad y apoyo, reunida en un solo lugar.</p></section>
+<section class="space-card"><div class="space-head"><div><span class="eyebrow">ASISTENTE PRINCIPAL</span><h2>ESPACE</h2><p>Leal · Directo · Protector</p></div><div class="espace-avatar">E<span>✦</span></div></div><p class="space-desc">Tu compañero principal. Habla con él para organizarte, pensar ideas y recibir ayuda.</p><button class="primary" id="espaceBtn">Hablar con ESPACE <span>↗</span></button></section>
+<section class="section-head"><div><span class="eyebrow">LOS CINCO</span><h2>Consejo familiar</h2></div><span class="muted tiny">Toca para elegir</span></section>
+<section class="members" id="members">
+<button class="member blue" data-id="atlas"><span class="avatar">A</span><b>ATLAS</b><small>Estratega</small></button>
+<button class="member violet" data-id="echo"><span class="avatar">E</span><b>ECHO</b><small>Creatividad</small></button>
+<button class="member red" data-id="titan"><span class="avatar">T</span><b>TITAN</b><small>Tecnología</small></button>
+<button class="member green" data-id="sage"><span class="avatar">S</span><b>SAGE</b><small>Investigación</small></button>
+<button class="member gold" data-id="nova"><span class="avatar">N</span><b>NOVA</b><small>Consejera</small></button>
+</section>
+<section class="chat-card" id="chatCard">
+<div class="chat-title"><div><span class="live-dot"></span><b id="chatName">ESPACE</b><small id="chatRole">Asistente principal</small></div><button id="clearBtn" class="icon-btn" aria-label="Limpiar conversación">↺</button></div>
+<div id="messages" class="messages"><div class="bubble theirs"><b>ESPACE</b><p>Estoy aquí. ¿Qué tienes en mente?</p></div></div>
+<div class="composer"><textarea id="messageInput" rows="1" placeholder="Escribe tu mensaje…"></textarea><button id="sendBtn" aria-label="Enviar">➤</button></div>
+<p class="hint">Prototipo local · Las respuestas de esta versión son demostrativas.</p>
+</section>
+</main>
+<footer>✦ NEXUS COUNCIL <span>Construido para aprender e imaginar.</span></footer>
+<script src="app.js"></script>
+</body></html>
