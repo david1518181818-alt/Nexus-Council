@@ -32,3 +32,9 @@ header,main,footer{position:relative;z-index:1;max-width:760px;margin:auto;paddi
 .nav-item{border:0;background:transparent;color:#8494a9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:49px;border-radius:11px}.nav-item span{font-size:20px;line-height:1}.nav-item small{font-size:10px}.nav-item.active{color:#c5e0ff;background:#ffffff0d}
 footer{padding-top:24px;padding-bottom:24px;color:#91a1b8;font-size:11px;letter-spacing:2px}footer span{display:block;letter-spacing:0;margin-top:5px}
 @media(max-width:390px){.members{gap:6px}.member{padding:10px 2px}.tool-grid{grid-template-columns:1fr}.welcome{padding-top:27px}.space-card,.tools-panel,.notice,.code-panel{padding:15px}}
+
+.core-backdrop:after{animation:core-drift 26s linear infinite}
+body.still-core .core-backdrop:after{animation:none}
+body.plain-space .core-backdrop{opacity:0}
+@keyframes core-drift{from{transform:rotate(-18deg)}to{transform:rotate(342deg)}}
+@media(prefers-reduced-motion:reduce){.core-backdrop:after{animation:none}.member.active{transform:none}}
