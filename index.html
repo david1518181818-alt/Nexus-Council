@@ -1,10 +1,70 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080b20"><meta name="description" content="NEXUS COUNCIL — tu familia de asistentes IA"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><title>NEXUS COUNCIL</title></head>
-<body><div class="stars"></div><header class="top"><div class="brand"><span class="orbit">✧</span><div><b>NEXUS</b><small>COUNCIL</small></div></div><button id="familyBtn" class="pill">☼ FAMILIA</button></header>
-<main><section class="welcome"><p class="eyebrow">CENTRO DE MANDO · SISTEMA FAMILIAR</p><h1>Tu consejo.<br><span>Tu universo.</span></h1><p class="muted">Seis personalidades, una familia de ideas y un espacio para pensar juntos.</p></section>
-<section class="space-card"><div class="space-head"><div><span class="eyebrow">ASISTENTE PRINCIPAL · MODO EXCLUSIVO</span><h2>ESPACE</h2><p>Leal · Directo · Protector</p></div><div class="espace-avatar">E<span>✦</span></div></div><p class="space-desc">Tu compañero principal. Cuando eliges ESPACE, el consejo permanece en silencio.</p><button class="primary" id="espaceBtn">Hablar con ESPACE <span>↗</span></button></section>
-<section class="section-head"><div><span class="eyebrow">EL CONSEJO</span><h2>Tu familia de asistentes</h2></div><span class="muted tiny">Toca para conversar</span></section>
-<section class="members" id="members"><button class="member blue" data-id="atlas"><span class="avatar">A</span><b>ATLAS</b><small>Estratega</small></button><button class="member violet" data-id="echo"><span class="avatar">E</span><b>ECHO</b><small>Creatividad</small></button><button class="member red" data-id="titan"><span class="avatar">T</span><b>TITAN</b><small>Tecnología</small></button><button class="member green" data-id="sage"><span class="avatar">S</span><b>SAGE</b><small>Investigación</small></button><button class="member gold" data-id="nova"><span class="avatar">N</span><b>NOVA</b><small>Consejera</small></button><button class="member heart" data-id="heart"><span class="avatar">♥</span><b>EL CORAZÓN</b><small>Nombre por elegir</small></button></section>
-<section class="tools-panel"><div class="section-head"><div><span class="eyebrow">HERRAMIENTAS</span><h2>Sala familiar</h2></div></div><div class="tool-grid"><button id="councilBtn" class="tool-btn">✧ Reunir al consejo</button><button id="voiceBtn" class="tool-btn">🎙 Dictar mensaje</button><button id="speakBtn" class="tool-btn">🔊 Leer respuesta</button></div><p id="voiceStatus" class="hint">La voz depende de las funciones disponibles en tu navegador.</p><div class="memory-box"><label for="memoryInput">Memoria compartida de la familia</label><textarea id="memoryInput" rows="2" placeholder="Escribe algo que quieras que la familia recuerde..."></textarea><button id="saveMemory" class="secondary">Guardar recuerdo</button><div id="memoryList" class="memory-list"></div></div></section>
-<section class="chat-card" id="chatCard"><div class="chat-title"><div><span class="live-dot"></span><b id="chatName">ESPACE</b><small id="chatRole">Asistente principal</small></div><button id="clearBtn" class="icon-btn" aria-label="Limpiar conversación">↺</button></div><div id="messages" class="messages"><div class="bubble theirs"><b>ESPACE</b><p>Estoy aquí. ¿Qué tienes en mente?</p></div></div><div class="composer"><textarea id="messageInput" rows="1" placeholder="Escribe tu mensaje…"></textarea><button id="sendBtn" aria-label="Enviar">➤</button></div><p class="hint">Modo demostración: todavía no hay modelos de IA reales conectados.</p></section>
-<section class="notice"><b>Transparencia del prototipo</b><p>Los perfiles, la memoria local, el chat de demostración, el dictado y la lectura de texto son funciones iniciales. Para respuestas inteligentes reales hace falta conectar un servicio de IA de forma segura. El control del teléfono, las llamadas y los mensajes aún no están activados.</p></section></main><footer>✦ NEXUS COUNCIL <span>Una idea que crece contigo.</span></footer><script src="app.js"></script></body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070d"><meta name="description" content="NEXUS COUNCIL — tu familia de asistentes IA">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>NEXUS COUNCIL</title>
+</head>
+<body>
+<div class="cosmos" aria-hidden="true"><div class="core-backdrop"><i></i></div><div class="starfield"></div></div>
+<header class="top">
+  <div class="brand"><span class="nexus-core-mark" aria-label="NEXUS CORE"></span><div><b>NEXUS</b><small>COUNCIL</small></div></div>
+  <button id="familyBtn" class="pill">FAMILIA</button>
+</header>
+<main>
+<section class="welcome">
+  <p class="eyebrow">NEXUS CORE</p><h1>Tu espacio.<br><span>Tu equipo.</span></h1>
+  <p class="muted">Un lugar para conversar, explorar ideas y crear.</p>
+</section>
+<section class="space-card" id="espacePanel">
+  <div class="space-head"><div><span class="eyebrow">ASISTENTE PRINCIPAL</span><h2>ESPACE</h2><p>Leal · Directo · Protector</p></div><div class="espace-avatar"><span class="espace-glyph">◈</span><i></i></div></div>
+  <p class="space-desc">Tu compañero principal. Cuando eliges ESPACE, el consejo permanece en silencio.</p>
+  <button class="primary" id="espaceBtn">Hablar con ESPACE <span>↗</span></button>
+</section>
+<section class="section-head" id="familyPanel"><div><span class="eyebrow">EL CONSEJO</span><h2>Tu familia</h2></div><span class="muted tiny">Elige con quién hablar</span></section>
+<section class="members" id="members">
+  <button class="member blue" data-id="atlas"><span class="avatar">♜</span><b>ATLAS</b><small>Estrategia</small></button>
+  <button class="member violet" data-id="echo"><span class="avatar">✧</span><b>ECHO</b><small>Creatividad</small></button>
+  <button class="member red" data-id="titan"><span class="avatar">⚙</span><b>TITAN</b><small>Tecnología</small></button>
+  <button class="member green" data-id="sage"><span class="avatar">◉</span><b>SAGE</b><small>Investigación</small></button>
+  <button class="member gold" data-id="nova"><span class="avatar">☾</span><b>NOVA</b><small>Consejera</small></button>
+  <button class="member heart" data-id="heart"><span class="avatar">♥</span><b>EL CORAZÓN</b><small>Nombre por elegir</small></button>
+</section>
+<section class="tools-panel" id="familyTools">
+  <div class="section-head"><div><span class="eyebrow">HERRAMIENTAS</span><h2>Sala familiar</h2></div></div>
+  <div class="tool-grid"><button id="councilBtn" class="tool-btn">✧ Reunir al consejo</button><button id="voiceBtn" class="tool-btn">🎙 Dictar mensaje</button><button id="speakBtn" class="tool-btn">🔊 Leer respuesta</button></div>
+  <p id="voiceStatus" class="hint">La voz depende de las funciones disponibles en tu navegador.</p>
+  <div class="memory-box"><label for="memoryInput">Memoria compartida de la familia</label><textarea id="memoryInput" rows="2" placeholder="Escribe algo que quieras que la familia recuerde..."></textarea><button id="saveMemory" class="secondary">Guardar recuerdo</button><div id="memoryList" class="memory-list"></div></div>
+</section>
+<section class="chat-card" id="chatCard">
+  <div class="chat-title"><div><span class="live-dot"></span><b id="chatName">ESPACE</b><small id="chatRole">Asistente principal</small></div><button id="clearBtn" class="icon-btn" aria-label="Limpiar conversación">↺</button></div>
+  <div id="messages" class="messages"><div class="bubble theirs"><b>ESPACE</b><p>Estoy aquí. ¿Qué tienes en mente?</p></div></div>
+  <div class="composer"><textarea id="messageInput" rows="1" placeholder="Escribe tu mensaje…"></textarea><button id="sendBtn" aria-label="Enviar">➤</button></div>
+  <p class="hint">La conexión con Gemini todavía necesita un servidor seguro; esta pantalla no simula que ya esté conectada.</p>
+</section>
+<section class="code-panel" id="codePanel">
+  <div class="panel-heading"><span class="eyebrow">NEXUS LAB</span><h2>Programación</h2><p class="muted">Un espacio para escribir código, probar ideas y preparar preguntas de programación.</p></div>
+  <label for="codeLanguage">Lenguaje</label><select id="codeLanguage"><option>JavaScript</option><option>Python</option><option>GDScript (Godot)</option><option>HTML / CSS</option><option>Java</option><option>Otro</option></select>
+  <label for="codeInput">Tu código</label><textarea id="codeInput" class="code-input" spellcheck="false" placeholder="// Escribe o pega tu código aquí..." rows="9"></textarea>
+  <label for="codeQuestion">¿Qué quieres hacer con este código?</label><textarea id="codeQuestion" rows="3" placeholder="Ej.: Explícame este código, encuentra el error o ayúdame a mejorarlo..."></textarea>
+  <button id="codeAskBtn" class="primary">Preparar consulta de código <span>↗</span></button>
+  <div id="codeResult" class="code-result" aria-live="polite">Tu código se conservará aquí mientras uses esta sesión. La revisión inteligente se activará cuando conectemos Gemini de forma segura.</div>
+</section>
+<section class="tools-panel customize-panel" id="customizePanel">
+  <div class="panel-heading"><span class="eyebrow">PREFERENCIAS</span><h2>Personalizar</h2><p class="muted">Ajustes sencillos para tu espacio.</p></div>
+  <label class="setting-row"><span>Fondo espacial oscuro</span><input type="checkbox" id="spaceTheme" checked></label>
+  <label class="setting-row"><span>Animación sutil del núcleo</span><input type="checkbox" id="coreMotion" checked></label>
+  <p class="hint">Las voces disponibles dependen de las voces instaladas en Android. Las voces individuales personalizadas se añadirán en una siguiente etapa.</p>
+</section>
+<section class="notice"><b>Estado del proyecto</b><p>Se mantienen el chat local, historial, perfiles, memoria de este dispositivo, dictado, lectura de texto y ronda demostrativa del consejo. Gemini aún no está conectado al chat: guardar una clave en GitHub no basta; falta desplegar el servidor que la utiliza sin exponerla en la APK.</p></section>
+</main>
+<nav class="bottom-nav" aria-label="Secciones principales">
+  <button class="nav-item active" data-target="chatCard"><span>◌</span><small>Chat</small></button>
+  <button class="nav-item" data-target="familyPanel"><span>✧</span><small>Familia</small></button>
+  <button class="nav-item" data-target="codePanel"><span>⌘</span><small>Código</small></button>
+  <button class="nav-item" data-target="customizePanel"><span>⚙</span><small>Ajustes</small></button>
+</nav>
+<footer>✦ NEXUS COUNCIL <span>Explora. Aprende. Construye.</span></footer>
+<script src="app.js"></script>
+</body></html>
