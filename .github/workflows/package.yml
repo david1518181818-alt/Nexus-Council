@@ -1,20 +1,71 @@
-name: Package NEXUS COUNCIL
+name: Build NEXUS COUNCIL Android APK
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
+
+permissions:
+  contents: read
+
 jobs:
-  package:
+  android:
+    name: Compile Android application
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Prepare app files
-        run: mkdir -p nexus-council
-      - name: Collect app files
-        run: |
-          cp index.html styles.css app.js manifest.webmanifest sw.js README.md nexus-council/
-      - uses: actions/upload-artifact@v4
+      - name: Get source code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          name: nexus-council
-          path: nexus-council/
+          node-version: 22
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install app dependencies
+        run: npm install
+
+      - name: Prepare web app for Android
+        run: |
+          mkdir -p www
+          cp index.html styles.css app.js manifest.webmanifest sw.js www/
+          npx cap add android
+          npx cap sync android
+
+      - name: Add Android microphone and network permissions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          marker = '<manifest xmlns:android="http://schemas.android.com/apk/res/android">'
+          permissions = '''<uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.RECORD_AUDIO" />
+              <uses-feature android:name="android.hardware.microphone" android:required="false" />'''
+          if "android.permission.RECORD_AUDIO" not in s:
+              s = s.replace(marker, marker + "\n    " + permissions)
+          p.write_text(s)
+          PY
+
+      - name: Build installable debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Publish APK for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-COUNCIL-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
           retention-days: 30
