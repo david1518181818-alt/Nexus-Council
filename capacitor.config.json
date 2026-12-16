@@ -1,0 +1,11 @@
+{
+  "appId": "com.nexuscouncil.app",
+  "appName": "NEXUS COUNCIL",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
