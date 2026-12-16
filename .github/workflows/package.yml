@@ -8,10 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Create ZIP
-        run: zip -r nexus-council.zip index.html styles.css app.js manifest.webmanifest sw.js README.md
+      - name: Prepare app files
+        run: mkdir -p nexus-council
+      - name: Collect app files
+        run: |
+          cp index.html styles.css app.js manifest.webmanifest sw.js README.md nexus-council/
       - uses: actions/upload-artifact@v4
         with:
           name: nexus-council
-          path: nexus-council.zip
+          path: nexus-council/
           retention-days: 30
