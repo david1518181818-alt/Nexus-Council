@@ -1,0 +1,17 @@
+name: Package NEXUS COUNCIL
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create ZIP
+        run: zip -r nexus-council.zip index.html styles.css app.js manifest.webmanifest sw.js README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-council
+          path: nexus-council.zip
+          retention-days: 30
