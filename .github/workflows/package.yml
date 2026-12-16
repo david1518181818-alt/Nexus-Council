@@ -25,7 +25,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
@@ -49,8 +49,7 @@ jobs:
           p = Path("android/app/src/main/AndroidManifest.xml")
           s = p.read_text()
           marker = '<manifest xmlns:android="http://schemas.android.com/apk/res/android">'
-          permissions = '''<uses-permission android:name="android.permission.INTERNET" />
-              <uses-permission android:name="android.permission.RECORD_AUDIO" />
+          permissions = '''<uses-permission android:name="android.permission.RECORD_AUDIO" />
               <uses-feature android:name="android.hardware.microphone" android:required="false" />'''
           if "android.permission.RECORD_AUDIO" not in s:
               s = s.replace(marker, marker + "\n    " + permissions)
