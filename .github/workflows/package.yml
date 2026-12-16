@@ -35,6 +35,9 @@ jobs:
       - name: Install app dependencies
         run: npm install
 
+      - name: Check JavaScript syntax
+        run: node --check app.js
+
       - name: Prepare web app for Android
         run: |
           mkdir -p www
